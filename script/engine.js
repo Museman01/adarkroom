@@ -205,6 +205,7 @@
       Notifications.init();
       Events.init();
       Room.init();
+      MobileFontSize.init();
       var compactLayout = window.matchMedia('(max-width: 920px)');
       Engine.moveStoresForLayout(compactLayout);
       if(compactLayout.addEventListener) {
@@ -419,6 +420,7 @@
         window.State = {};
         localStorage.clear();
         Prestige.set(prestige);
+        MobileFontSize.save();
       }
       if(!noReload) {
         location.reload();
@@ -851,7 +853,7 @@
   };
 
   function eventNullifier(e) {
-    return $(e.target).hasClass('menuBtn');
+    return $(e.target).is('.menuBtn, .font-size-setting, #mobile-font-size');
   }
 
   function eventPassthrough(e) {

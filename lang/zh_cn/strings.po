@@ -4468,3 +4468,7 @@ msgstr "向下移动"
 #: script/touch-directions.js
 msgid "Move right"
 msgstr "向右移动"
+
+#: script/mobile-font-size.js
+msgid "Font size"
+msgstr "字号"
