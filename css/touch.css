@@ -28,7 +28,7 @@
 		border: 1px solid #555;
 		border-radius: 4px;
 		color: #222;
-		font: 24px system-ui, sans-serif;
+		font: 28px system-ui, sans-serif;
 		padding: 0;
 		touch-action: none;
 	}
@@ -45,6 +45,16 @@
 }
 
 @media (max-width: 920px) {
+	body {
+		font-size: 20px;
+		line-height: 1.4;
+	}
+
+	.tooltip, select.menuBtn {
+		font-size: 18px;
+		line-height: 1.35;
+	}
+
 	div#wrapper {
 		box-sizing: border-box;
 		display: flex;
@@ -58,7 +68,7 @@
 		order: -1;
 		inset: auto;
 		width: auto;
-		height: 5em;
+		height: 4.6em;
 		margin-bottom: 12px;
 	}
 
@@ -95,6 +105,7 @@
 	}
 
 	div.headerButton {
+		font-size: 1em;
 		padding-block: 5px;
 		touch-action: manipulation;
 	}
@@ -138,21 +149,49 @@
 		padding-bottom: 112px;
 	}
 
-	#worldOuter, #bagspace-world {
-		max-width: 100%;
+	#worldOuter {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 6px 10px;
 	}
 
-	#map {
+	#backpackTitle, #healthCounter, #backpackSpace {
+		position: static;
+		grid-row: 1;
+		font-size: 18px;
+	}
+
+	#backpackTitle { grid-column: 1; }
+	#healthCounter { grid-column: 2; }
+	#backpackSpace { grid-column: 3; }
+
+	#mapViewport {
+		grid-column: 1 / -1;
+		min-width: 0;
+		border: 1px solid currentColor;
+		max-height: clamp(240px, 48vh, 520px);
+		max-height: clamp(240px, 48svh, 520px);
+		overflow: auto;
+	}
+
+	#mapViewport #map {
+		display: block;
+		width: max-content;
 		white-space: nowrap;
-		font-size: clamp(7px, 2.42vw, 16px);
-		line-height: .8em;
+		box-sizing: border-box;
+		border: 0;
+		font-size: 16px;
+		line-height: 1;
 		letter-spacing: 0;
-		touch-action: pan-y pinch-zoom;
 	}
 
 	#bagspace-world {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		width: auto !important;
 		height: auto;
 		min-height: 62px;
+		margin: 0;
 	}
 
 	#bagspace-world > div {
@@ -167,6 +206,19 @@
 	#spacePanel #flightArea {
 		transform: scale(var(--flight-scale, 1));
 		transform-origin: top left;
+	}
+
+	#hullRemaining {
+		display: flex;
+		gap: 5px;
+		width: auto;
+		pointer-events: none;
+	}
+
+	#spacePanel #ship {
+		font-size: calc(18px / var(--flight-scale, 1));
+		margin: 0;
+		transform: translate(-50%, -50%);
 	}
 
 	div#outerSlider > #spacePanel {
@@ -185,6 +237,7 @@
 		flex-wrap: wrap;
 		gap: 12px;
 		margin-bottom: 12px;
+		font-size: 18px;
 	}
 
 	.menu span {
@@ -193,6 +246,7 @@
 
 	.menu .customSelect {
 		position: relative;
+		height: 1.4em;
 	}
 
 	.customSelectOptions > ul {
@@ -200,6 +254,11 @@
 		right: auto;
 		background: Canvas;
 		color: CanvasText;
+		max-height: 1.4em;
+	}
+
+	.customSelectOptions > ul > li {
+		height: 1.4em;
 	}
 
 	.eventPanel {
@@ -244,6 +303,7 @@
 
 	#description textarea {
 		box-sizing: border-box;
+		font: inherit;
 	}
 
 	.outroContainer {

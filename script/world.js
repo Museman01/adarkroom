@@ -185,6 +185,11 @@ var World = {
     $('<div>').attr('id', 'backpackTitle').appendTo(outer);
     $('<div>').attr('id', 'backpackSpace').appendTo(outer);
     $('<div>').attr('id', 'healthCounter').appendTo(outer);
+    $('<div>').attr('id', 'mapViewport').on('touchstart', function(event) {
+      if(window.matchMedia('(max-width: 920px)').matches) {
+        event.stopPropagation();
+      }
+    }).appendTo(outer);
     TouchDirections.addTo(this);
 
     Engine.updateOuterSlider();
@@ -872,7 +877,7 @@ var World = {
   drawMap: function() {
     var map = $('#map');
     if(map.length === 0) {
-      map = new $('<div>').attr('id', 'map').appendTo('#worldOuter');
+      map = $('<div>').attr('id', 'map').appendTo('#mapViewport');
       // register click handler
       map.click(World.click);
     }
@@ -891,7 +896,7 @@ var World = {
           ttClass += " bottom";
         }
         if(World.curPos[0] == i && World.curPos[1] == j) {
-          mapString += '<span class="landmark">@<div class="tooltip ' + ttClass + '">'+_('Wanderer')+'</div></span>';
+          mapString += '<span class="landmark wanderer">@<div class="tooltip ' + ttClass + '">'+_('Wanderer')+'</div></span>';
         } else if(World.state.mask[i][j]) {
           var c = World.state.map[i][j];
           switch(c) {
@@ -916,6 +921,19 @@ var World = {
       mapString += '<br/>';
     }
     map.html(mapString);
+    World.centerMap();
+  },
+
+  centerMap: function() {
+    if(!window.matchMedia('(max-width: 920px)').matches) return;
+    var viewport = document.getElementById('mapViewport');
+    if(viewport.scrollWidth <= viewport.clientWidth && viewport.scrollHeight <= viewport.clientHeight) {
+      return;
+    }
+    var player = viewport.querySelector('.wanderer').getBoundingClientRect();
+    var frame = viewport.getBoundingClientRect();
+    viewport.scrollLeft += player.left + player.width / 2 - frame.left - viewport.clientWidth / 2;
+    viewport.scrollTop += player.top + player.height / 2 - frame.top - viewport.clientHeight / 2;
   },
 
   die: function() {

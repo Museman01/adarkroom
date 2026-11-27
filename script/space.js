@@ -39,7 +39,7 @@ var Space = {
 		Space.ship = $('<div>').text("@").attr('id', 'ship').appendTo(Space.flightArea);
 		
 		// Create the hull display
-		var h = $('<div>').attr('id', 'hullRemaining').appendTo(Space.flightArea);
+		var h = $('<div>').attr('id', 'hullRemaining').appendTo(this.panel);
 		$('<div>').addClass('row_key').text(_('hull: ')).appendTo(h);
 		$('<div>').addClass('row_val').appendTo(h);
 		
