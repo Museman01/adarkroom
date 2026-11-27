@@ -418,7 +418,8 @@
       if(typeof Storage != 'undefined' && localStorage) {
         var prestige = Prestige.get();
         window.State = {};
-        localStorage.clear();
+        localStorage.removeItem('gameState');
+        localStorage.removeItem('lang');
         Prestige.set(prestige);
         MobileFontSize.save();
       }
