@@ -1,7 +1,7 @@
 (function() {
   var Engine = window.Engine = {
 
-    SITE_URL: encodeURIComponent("http://adarkroom.doublespeakgames.com"),
+    SITE_URL: encodeURIComponent(location.origin + location.pathname),
     VERSION: 1.3,
     MAX_STORE: 99999999999999,
     SAVE_DISPLAY: 30 * 1000,
@@ -88,12 +88,12 @@
 
       // Check for HTML5 support
       if(!Engine.browserValid()) {
-        window.location = 'browserWarning.html';
+        window.location = 'browserWarning.html?lang=' + lang;
       }
 
       // Check for mobile
       if(Engine.isMobile()) {
-        window.location = 'mobileWarning.html';
+        window.location = 'mobileWarning.html?lang=' + lang;
       }
 
       Engine.disableSelection();
@@ -130,7 +130,7 @@
         var optionsList = $('<ul>')
           .appendTo(selectOptions);
         $('<li>')
-          .text("language.")
+          .text(_('language.'))
           .appendTo(optionsList);
 
         $.each(langs, function(name,display){
@@ -197,7 +197,7 @@
       $('<span>')
         .addClass('menuBtn')
         .text(_('github.'))
-        .click(function() { window.open('https://github.com/doublespeakgames/adarkroom'); })
+        .click(function() { window.open('https://github.com/Museman01/adarkroom/tree/zh-cn'); })
         .appendTo(menu);
 
       // Register keypress handlers
@@ -247,7 +247,6 @@
         document.addEventListener('click', Engine.resumeAudioContext, true);
       }
       
-      Engine.saveLanguage();
       Engine.travelTo(Room);
 
       setTimeout(notifyAboutSound, 3000);
@@ -801,19 +800,9 @@
     },
 
     switchLanguage: function(dom){
-      var lang = $(dom).data("language");
-      if(document.location.href.search(/[\?\&]lang=[a-z_]+/) != -1){
-        document.location.href = document.location.href.replace( /([\?\&]lang=)([a-z_]+)/gi , "$1"+lang );
-      }else{
-        document.location.href = document.location.href + ( (document.location.href.search(/\?/) != -1 )?"&":"?") + "lang="+lang;
-      }
-    },
-
-    saveLanguage: function(){
-      var lang = decodeURIComponent((new RegExp('[?|&]lang=' + '([^&;]+?)(&|#|;|$)').exec(location.search)||[,""])[1].replace(/\+/g, '%20'))||null;
-      if(lang && typeof Storage != 'undefined' && localStorage) {
-        localStorage.lang = lang;
-      }
+      var url = new URL(document.location.href);
+      url.searchParams.set('lang', $(dom).data('language'));
+      document.location.href = url.href;
     },
 
     toggleVolume: function(enabled /* optional */) {

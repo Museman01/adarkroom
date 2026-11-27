@@ -116,7 +116,7 @@
 
               $.each(DropboxConnector.savegames, function (n, savegame) {
                 buttons['savegame' + n] = {
-                  text: _('save to slot') + n + ' ' + (savegame ? DropboxConnector.prepareSaveDate(savegame.get('timestamp')) : 'empty'),
+                  text: _('save to slot') + n + ' ' + (savegame ? DropboxConnector.prepareSaveDate(savegame.get('timestamp')) : _('empty')),
                   nextScene: 'end',
                   onChoose: function () {
                     DropboxConnector.log('Save to slot ' + n + ' initiated');
@@ -325,9 +325,9 @@
     signout: function () {
       DropboxConnector.client.signOut({}, function (error) {
         if (error) {
-          alert('Error while logout from dropbox');
+          alert(_('Error while logout from dropbox'));
         } else {
-          alert('Successfully signed out.');
+          alert(_('Successfully signed out.'));
           DropboxConnector.client = null;
           DropboxConnector.savegames = null;
           DropboxConnector.dropboxAccount = null;

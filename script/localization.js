@@ -62,7 +62,15 @@
 		_('the compass points northeast'),
 		_('the compass points northwest'),
 		_('the compass points southeast'),
-		_('the compass points southwest')
+		_('the compass points southwest'),
+		_('glowstone'),
+		_('hypo blueprint'),
+		_('kinetic armour blueprint'),
+		_('plasma rifle blueprint'),
+		_('disruptor blueprint'),
+		_('glowstone blueprint'),
+		_('stim blueprint'),
+		_('fleet beacon')
 	]; 
 
 	keywords = null;

@@ -11,7 +11,7 @@ var Button = {
 		var el = $('<div>')
 			.attr('id', typeof(options.id) != 'undefined' ? options.id : "BTN_" + Engine.getGuid())
 			.addClass('button')
-			.text(typeof(options.text) != 'undefined' ? options.text : "button")
+			.text(typeof(options.text) != 'undefined' ? options.text : _('button'))
 			.click(function() {
 				if(!$(this).hasClass('disabled')) {
 					Button.cooldown($(this));

@@ -201,7 +201,7 @@ const Fabricator = {
       let r = $('#' + id);
       if($SM.get(`character.blueprints["${k}"]`) && r.length === 0) {
         r = $('<div>').attr('id', id).addClass('blueprintRow').appendTo(blueprints);
-        $('<div>').addClass('row_key').text(_(k)).appendTo(r);
+        $('<div>').addClass('row_key').text(Fabricator.Craftables[k]?.name ?? _(k)).appendTo(r);
       }
     }
     
@@ -228,7 +228,7 @@ const Fabricator = {
     for (const [ key, value ] of Object.entries(cost)) {
       const have = $SM.get(`stores['${key}']`, true);
       if (have < value) {
-        Notifications.notify(Fabricator, _(`not enough ${key}`));
+        Notifications.notify(Fabricator, _('not enough {0}', _(key)));
         return false;
       } else {
         storeMod[key] = have - value;

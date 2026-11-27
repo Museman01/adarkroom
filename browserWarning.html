@@ -1,8 +1,15 @@
 <!doctype html>
-<html>
+<html lang="zh-cn">
 <head>
-	<title>A Dark Room</title>
+	<meta charset="UTF-8">
+	<title>小黑屋</title>
+	<script src="lang/langs.js"></script>
+	<script src="lang/selection.js"></script>
+	<script>if (lang !== 'zh_cn') { document.title = 'A Dark Room'; }</script>
 	<style>
+    html[lang="zh-cn"] [lang="en"], html:not([lang="zh-cn"]) [lang="zh-cn"] {
+      display: none;
+    }
     body {
       background-color: #000000;
       color: #FFFFFF;
@@ -24,11 +31,16 @@
 </head>
 <body>
 	<center>
-    <img src="img/Logo1.jpg" />
+    <img lang="en" src="img/Logo1.jpg" alt="A Dark Room" />
+    <h1 lang="zh-cn">小黑屋</h1>
     <div>
-      <strong>
+      <strong lang="en">
       A Dark Room makes use of HTML5 and CSS3, which your current browser does not appear to support.<br/>
       Please <a href="http://browsehappy.com">update your browser</a> for the best experience:<br/>
+      </strong>
+      <strong lang="zh-cn">
+        你的浏览器似乎不支持《小黑屋》所需的 HTML5 和 CSS3。<br>
+        建议<a href="https://browsehappy.com/">更新浏览器</a>后再玩。<br>
       </strong>
       <a href='http://www.mozilla.org/en-US/firefox/new/'><img class="browser" src='img/firefox.png' alt='Firefox' title='Firefox' /></a>
       <a href='https://www.google.com/intl/en/chrome/browser/'><img class="browser" src='img/chrome.png' alt='Chrome' title='Chrome' /></a>
@@ -36,7 +48,8 @@
       <a href='http://www.opera.com/computer'><img class="browser" src='img/opera.png' alt='Opera' title='Opera' /></a>
       <a href='http://www.apple.com/safari/'><img class="browser" src='img/safari.png' alt='Safari' title='Safari' /></a>
       <br/><br/>
-      Or you can <a href='index.html?ignorebrowser=true'>play anyway</a>, but it probably won't work!
+      <span lang="en">Or you can <a href="index.html?ignorebrowser=true">play anyway</a>, but it probably won't work!</span>
+      <span lang="zh-cn">也可以<a href="index.html?ignorebrowser=true">继续进入游戏</a>，但部分功能可能无法正常使用。</span>
     </div>
   </center>
 </body>

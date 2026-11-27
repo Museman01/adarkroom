@@ -984,7 +984,7 @@ var Room = {
 		for (var k in cost) {
 			var have = $SM.get('stores["' + k + '"]', true);
 			if (have < cost[k]) {
-				Notifications.notify(Room, _("not enough " + k));
+				Notifications.notify(Room, _('not enough {0}', _(k)));
 				return false;
 			} else {
 				storeMod[k] = have - cost[k];
@@ -1031,7 +1031,7 @@ var Room = {
 		for (var k in cost) {
 			var have = $SM.get('stores["' + k + '"]', true);
 			if (have < cost[k]) {
-				Notifications.notify(Room, _("not enough " + k));
+				Notifications.notify(Room, _('not enough {0}', _(k)));
 				return false;
 			} else {
 				storeMod[k] = have - cost[k];

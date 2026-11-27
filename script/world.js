@@ -308,7 +308,7 @@ var World = {
           item.appendTo(supplies);
         }
       } else if(num > 0) {
-        $('div#' + item.attr('id'), supplies).text(_(k) + ':' + num);
+        $('div#' + item.attr('id'), supplies).text(_('{0}:{1}', _(k), num));
       } else {
         item.remove();
       }
@@ -1004,7 +1004,7 @@ var World = {
     redeem('glowstone blueprint', 'glowstone');
 
     if (redeemed) {
-      Notifications.notify(null, 'blueprints feed into the fabricator data port. possibilities grow.');
+      Notifications.notify(null, _('blueprints feed into the fabricator data port. possibilities grow.'));
     }
   },
 

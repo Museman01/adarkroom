@@ -1,9 +1,16 @@
 <!doctype html>
-<html>
+<html lang="zh-cn">
 <head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no">
-	<title>A Dark Room</title>
+	<title>小黑屋</title>
+	<script src="lang/langs.js"></script>
+	<script src="lang/selection.js"></script>
+	<script>if (lang !== 'zh_cn') { document.title = 'A Dark Room'; }</script>
 	<style>
+    html[lang="zh-cn"] [lang="en"], html:not([lang="zh-cn"]) [lang="zh-cn"] {
+        display: none;
+    }
     body {
         background-color: #000000;
         color: #FFFFFF;
@@ -23,10 +30,11 @@
     .logo {
         width: 100%;
     }
-    .store {
-        width: 90%;
-    }
     .storeLink {
+        text-align: center;
+        margin: 10px 20px;
+    }
+    h1 {
         text-align: center;
     }
     div {
@@ -38,20 +46,22 @@
 	</style>
 </head>
 <body>
-<img class="logo" src="img/Logo1.jpg" />
-<p>
+<img lang="en" class="logo" src="img/Logo1.jpg" alt="A Dark Room" />
+<h1 lang="zh-cn">小黑屋</h1>
+<p lang="en">
     A Dark Room isn't mobile-friendly, and it requires arrow keys.
     <br>
     Sorry about that!
 </p>
-<p>
+<p lang="en">
   There are native apps, though! Get them now!
 </p>
+<p lang="zh-cn">网页版需要方向键，建议用电脑玩。手机上可以选择应用版。</p>
 <a class="storeLink" href="https://itunes.apple.com/app/apple-store/id736683061?pt=2073437&ct=mobilesplash&mt=8">
-    <img class="store" src="http://i.imgur.com/DMdnDYq.png" alt="App Store">
+    <span lang="en">App Store</span><span lang="zh-cn">下载 iOS 版</span>
 </a>
 <a class="storeLink" href = "https://play.google.com/store/apps/details?id=com.yourcompany.adarkroom&hl=en">
-    <img class="store" src="http://i.imgur.com/bLWWj4r.png" alt="Google Play">
+    <span lang="en">Google Play</span><span lang="zh-cn">下载安卓版</span>
 </a>
 
 </body>
