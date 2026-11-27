@@ -4448,3 +4448,23 @@ msgstr "兴奋剂图纸"
 #: script/localization.js:73
 msgid "fleet beacon"
 msgstr "舰队信标"
+
+#: script/touch-directions.js
+msgid "Direction controls"
+msgstr "方向键"
+
+#: script/touch-directions.js
+msgid "Move up"
+msgstr "向上移动"
+
+#: script/touch-directions.js
+msgid "Move left"
+msgstr "向左移动"
+
+#: script/touch-directions.js
+msgid "Move down"
+msgstr "向下移动"
+
+#: script/touch-directions.js
+msgid "Move right"
+msgstr "向右移动"

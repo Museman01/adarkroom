@@ -91,26 +91,12 @@
         window.location = 'browserWarning.html?lang=' + lang;
       }
 
-      // Check for mobile
-      if(Engine.isMobile()) {
-        window.location = 'mobileWarning.html?lang=' + lang;
-      }
-
       Engine.disableSelection();
 
       if(this.options.state != null) {
         window.State = this.options.state;
       } else {
         Engine.loadGame();
-      }
-
-      // start loading music and events early
-      for (var key in AudioLibrary) {
-        if (
-          key.toString().indexOf('MUSIC_') > -1 ||
-          key.toString().indexOf('EVENT_') > -1) {
-            AudioEngine.loadAudioFile(AudioLibrary[key]);
-          }
       }
 
       $('<div>').attr('id', 'locationSlider').appendTo('#main');
@@ -219,6 +205,13 @@
       Notifications.init();
       Events.init();
       Room.init();
+      var compactLayout = window.matchMedia('(max-width: 920px)');
+      Engine.moveStoresForLayout(compactLayout);
+      if(compactLayout.addEventListener) {
+        compactLayout.addEventListener('change', Engine.moveStoresForLayout);
+      } else {
+        compactLayout.addListener(Engine.moveStoresForLayout);
+      }
 
 
       if(typeof $SM.get('stores.wood') != 'undefined') {
@@ -243,7 +236,7 @@
       }
 
       Engine.toggleVolume(Boolean($SM.get('config.soundOn')));
-      if(!AudioEngine.isAudioContextRunning()){
+      if(AudioEngine._initialized && !AudioEngine.isAudioContextRunning()){
         document.addEventListener('click', Engine.resumeAudioContext, true);
       }
       
@@ -262,10 +255,6 @@
     },
     browserValid: function() {
       return ( location.search.indexOf( 'ignorebrowser=true' ) >= 0 || ( typeof Storage != 'undefined' && !oldIE ) );
-    },
-
-    isMobile: function() {
-      return ( location.search.indexOf( 'ignorebrowser=true' ) < 0 && /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test( navigator.userAgent ) );
     },
 
     saveGame: function() {
@@ -597,6 +586,25 @@
 
     activeModule: null,
 
+    setActiveModule: function(module) {
+      TouchDirections.release();
+      if(Engine.activeModule) {
+        Engine.activeModule.panel.removeClass('active-location');
+      }
+      Engine.activeModule = module;
+      module.panel.addClass('active-location');
+      $('#outerSlider').attr('data-active-panel', module.panel.attr('id'));
+    },
+
+    moveStoresForLayout: function(layout) {
+      var stores = $('#storesContainer');
+      if(layout.matches) {
+        stores.appendTo('#main');
+      } else {
+        stores.prependTo('#roomPanel');
+      }
+    },
+
     travelTo: function(module) {
       if(Engine.activeModule == module) {
         return;
@@ -629,7 +637,7 @@
         $('div#weapons').animate({opacity: 1}, 300);
       }
 
-      Engine.activeModule = module;
+      Engine.setActiveModule(module);
       module.onArrival(diff);
       Notifications.printQueue(module);
     },
@@ -851,7 +859,7 @@
   }
 
   function notifyAboutSound() {
-    if ($SM.get('playStats.audioAlertShown')) {
+    if (!AudioEngine._initialized || $SM.get('playStats.audioAlertShown')) {
       return;
     }
 

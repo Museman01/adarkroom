@@ -2,6 +2,7 @@
 <html lang="zh-cn" itemscope itemtype="https://schema.org/CreativeWork">
 <head>
 	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<!--  
 		A Dark Room (v1.4)
 		==================
@@ -28,7 +29,7 @@
 	
 	<script>
 		if (lang !== 'en') {
-			document.write('<script src="lang/'+lang+'/strings.js"><\/script>');
+			document.write('<script src="lang/'+lang+'/strings.js'+(lang === 'zh_cn' ? '?v=touch1' : '')+'"><\/script>');
 			document.write('<link rel="stylesheet" type="text/css" href="lang/'+lang+'/main.css" \/>');
 		}
 	</script>
@@ -38,18 +39,19 @@
 	
 	<script src="script/Button.js"></script>
 	<script src="script/audioLibrary.js"></script>
-	<script src="script/audio.js"></script>
-	<script src="script/engine.js"></script>
+	<script src="script/audio.js?v=touch1"></script>
+	<script src="script/touch-directions.js"></script>
+	<script src="script/engine.js?v=touch1"></script>
 	<script src="script/state_manager.js"></script>
 	<script src="script/header.js"></script>
 	<script src="script/notifications.js"></script>
 	<script src="script/events.js"></script>
 	<script src="script/room.js"></script>
 	<script src="script/outside.js"></script>
-	<script src="script/world.js"></script>
-	<script src="script/path.js"></script>
-	<script src="script/ship.js"></script>
-  <script src="script/space.js"></script>
+	<script src="script/world.js?v=touch1"></script>
+	<script src="script/path.js?v=touch1"></script>
+	<script src="script/ship.js?v=touch1"></script>
+  <script src="script/space.js?v=touch1"></script>
   <script src="script/fabricator.js"></script>
 	<script src="script/prestige.js"></script>
 	<script src="script/scoring.js"></script>
@@ -77,6 +79,7 @@
 	<link rel="stylesheet" type="text/css" href="css/ship.css" />
   <link rel="stylesheet" type="text/css" href="css/space.css" />
   <link rel="stylesheet" type="text/css" href="css/fabricator.css" />
+	<link rel="stylesheet" type="text/css" href="css/touch.css" />
 	
 	<script src="script/localization.js"></script>
 </head>

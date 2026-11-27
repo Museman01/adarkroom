@@ -185,6 +185,7 @@ var World = {
     $('<div>').attr('id', 'backpackTitle').appendTo(outer);
     $('<div>').attr('id', 'backpackSpace').appendTo(outer);
     $('<div>').attr('id', 'healthCounter').appendTo(outer);
+    TouchDirections.addTo(this);
 
     Engine.updateOuterSlider();
 
@@ -372,6 +373,8 @@ var World = {
   },
 
   move: function(direction) {
+    if(!World.state || Engine.keyLock || Events.activeEvent()) return;
+
     var oldTile = World.state.map[World.curPos[0]][World.curPos[1]];
     World.curPos[0] += direction[0];
     World.curPos[1] += direction[1];
@@ -931,7 +934,7 @@ var World = {
         $('#outerSlider').css('left', '0px');
         $('#locationSlider').css('left', '0px');
         $('#storesContainer').css({'top': '0px', 'right': '0px'});
-        Engine.activeModule = Room;
+        Engine.setActiveModule(Room);
         $('div.headerButton').removeClass('selected');
         Room.tab.addClass('selected');
         Engine.setTimeout(function(){
@@ -981,7 +984,7 @@ var World = {
     World.returnOutfit();
 
     $('#outerSlider').animate({left: '0px'}, 300);
-    Engine.activeModule = Path;
+    Engine.setActiveModule(Path);
     Path.onArrival();
     Engine.restoreNavigation = true;
   },

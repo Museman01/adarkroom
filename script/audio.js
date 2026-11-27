@@ -11,9 +11,13 @@ var AudioEngine = {
     _currentSoundEffectAudio: null,
     _initialized: false,
     init: function () {
-        AudioEngine._initAudioContext();
-        // AudioEngine._preloadAudio(); // removed to save bandwidth
+        var AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        AudioEngine._audioContext = new AudioContext();
+        AudioEngine._createMasterChannel();
         AudioEngine._initialized = true;
+        AudioEngine._preloadAudio();
     },
     _preloadAudio: function () {
         // start loading music and events early
@@ -27,10 +31,6 @@ var AudioEngine = {
                 AudioEngine.loadAudioFile(AudioLibrary[key]);
             }
         }
-    },
-    _initAudioContext: function () {
-        AudioEngine._audioContext = new (window.AudioContext || window.webkitAudioContext);
-        AudioEngine._createMasterChannel();
     },
     _createMasterChannel: function () {
         // create master
@@ -248,7 +248,7 @@ var AudioEngine = {
         }
     },
     setBackgroundMusicVolume: function (volume, s) {
-        if (AudioEngine._master == null) return;  // master may not be ready yet
+        if (AudioEngine._currentBackgroundMusic == null) return;
         if (volume === undefined) {
             volume = 1.0;
         }

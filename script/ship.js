@@ -166,8 +166,8 @@ var Ship = {
 	
 	liftOff: function () {
 		$('#outerSlider').animate({top: '700px'}, 300);
+		Engine.setActiveModule(Space);
 		Space.onArrival();
-		Engine.activeModule = Space;
 		AudioEngine.playSound(AudioLibrary.LIFT_OFF);
 	},
 	

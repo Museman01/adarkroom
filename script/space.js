@@ -32,23 +32,34 @@ var Space = {
 		this.panel = $('<div>').attr('id', "spacePanel")
 			.addClass('location')
 			.appendTo('#outerSlider');
+		Space.flightArea = $('<div>').attr('id', 'flightArea').appendTo(this.panel);
+		TouchDirections.addTo(this);
 		
 		// Create the ship
-		Space.ship = $('<div>').text("@").attr('id', 'ship').appendTo(this.panel);
+		Space.ship = $('<div>').text("@").attr('id', 'ship').appendTo(Space.flightArea);
 		
 		// Create the hull display
-		var h = $('<div>').attr('id', 'hullRemaining').appendTo(this.panel);
+		var h = $('<div>').attr('id', 'hullRemaining').appendTo(Space.flightArea);
 		$('<div>').addClass('row_key').text(_('hull: ')).appendTo(h);
 		$('<div>').addClass('row_val').appendTo(h);
 		
 		//subscribe to stateUpdates
 		$.Dispatch('stateUpdate').subscribe(Space.handleStateUpdates);
+		$(window).off('resize.flight').on('resize.flight', Space.resizeFlight);
 	},
 	
 	options: {}, // Nothing for now
+
+	resizeFlight: function() {
+		if(Engine.activeModule == Space) {
+			Space.panel[0].style.setProperty('--flight-scale', Space.panel[0].clientWidth / 700);
+		}
+	},
 	
 	onArrival: function() {
 		Space.done = false;
+		Space.panel.find('.touch-directions').prop('hidden', false);
+		Space.resizeFlight();
 		Engine.keyLock = false;
 		Space.hull = Ship.getMaxHull();
 		Space.altitude = 0;
@@ -114,7 +125,7 @@ var Space = {
 			c = 'H';
 		
 		var x = Math.floor(Math.random() * 700);
-		var a = $('<div>').addClass('asteroid').text(c).appendTo('#spacePanel').css('left', x + 'px');
+		var a = $('<div>').addClass('asteroid').text(c).appendTo(Space.flightArea).css('left', x + 'px');
 		a.data({
 			xMin: x,
 			xMax: x + a.width(),
@@ -372,7 +383,7 @@ var Space = {
 		});
 		$('.menu, select.menuBtn').animate({color: '#666'}, 300, 'linear');
 		$('#outerSlider').animate({top: '0px'}, 300, 'linear');
-		Engine.activeModule = Ship;
+		Engine.setActiveModule(Ship);
 		Ship.onArrival();
 		Button.cooldown($('#liftoffButton'));
 		Engine.event('progress', 'crash');
@@ -383,6 +394,8 @@ var Space = {
 		if(Space.done) return;
 		Engine.event('progress', 'win');
 		Space.done = true;
+		TouchDirections.release();
+		Space.panel.find('.touch-directions').prop('hidden', true);
 		clearInterval(Space._timer);
 		clearInterval(Space._shipTimer);
 		clearInterval(Space._volumeTimer);
